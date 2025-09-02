@@ -14,7 +14,7 @@ app.get("/eventos", (req,res)=>{
 
         const {dataEvento} = req.query;
 
-        if(dataEvento){
+        if(dataEvento){//filtro para data do evento 
             eventos = eventos.filter(
                 eventos =>
                     eventos.data.toLowerCase()
