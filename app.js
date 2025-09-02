@@ -14,7 +14,7 @@ app.get("/usuarios", (req,res)=>{
 
         let {nomesUsuarios} = req.query;
 
-        if(nomesUsuarios){
+        if(nomesUsuarios){ //filtro para nomes
             usuarios = usuarios.filter(
                 usuario =>
                     usuario.nome.toLowerCase()
