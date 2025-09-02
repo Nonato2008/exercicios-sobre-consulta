@@ -1,4 +1,4 @@
-//Exercicio 3
+//Exercicio 4
 
 const express = require('express');
 const app = express ();
@@ -6,24 +6,39 @@ const PORT = 8081;
 const fs = require("fs");
 
 
-app.get("/eventos", (req,res)=>{
+app.get("/livros", (req,res)=>{
     try {
-        const data = fs.readFileSync("./eventos.json", "utf-8")
+        const data = fs.readFileSync("./livros.json", "utf-8")
         
-        let eventos = JSON.parse(data); //converter o conteúdo para objeto JS
+        let livros = JSON.parse(data); //converter o conteúdo para objeto JS
 
-        const {dataEvento} = req.query;
+        let {titulo, autor, ano} = req.query;
 
-        if(dataEvento){
-            eventos = eventos.filter(
-                eventos =>
-                    eventos.data.toLowerCase()
-                    .includes(dataEvento.toLowerCase())
+        if(titulo){
+            livros = livros.filter(
+                livro =>
+                    livro.titulo.toLowerCase()
+                    .includes(titulo.toLowerCase())
+            )
+        }
+
+        if(autor){
+            livros = livros.filter(
+                livro => 
+                    livro.autor.toLowerCase()
+                    .includes(autor.toLowerCase())
+            )
+        }
+
+        if(ano){
+            livros = livros.filter(
+                livro =>
+                    livro.ano == parseFloat(ano)
             )
         }
 
 
-        res.status(200).json(eventos); //mostrar o status de sucesso
+        res.status(200).json(livros); //mostrar o status de sucesso
 
     } catch (error) {
         console.error("Erro ao ler o arquivo JSON", error);
