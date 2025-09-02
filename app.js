@@ -14,7 +14,7 @@ app.get("/livros", (req,res)=>{
 
         let {titulo, autor, ano} = req.query;
 
-        if(titulo){
+        if(titulo){  //filtro dos títulos
             livros = livros.filter(
                 livro =>
                     livro.titulo.toLowerCase()
@@ -22,7 +22,7 @@ app.get("/livros", (req,res)=>{
             )
         }
 
-        if(autor){
+        if(autor){ //filtro do autor
             livros = livros.filter(
                 livro => 
                     livro.autor.toLowerCase()
@@ -30,14 +30,12 @@ app.get("/livros", (req,res)=>{
             )
         }
 
-        if(ano){
+        if(ano){ //filtro do ano
             livros = livros.filter(
                 livro =>
                     livro.ano == parseFloat(ano)
             )
         }
-        
-
 
         res.status(200).json(livros); //mostrar o status de sucesso
 
