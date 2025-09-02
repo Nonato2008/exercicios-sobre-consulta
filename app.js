@@ -10,8 +10,16 @@ app.get("/usuarios", (req,res)=>{
     try {
         const data = fs.readFileSync("./usuarios.json", "utf-8")
         
-        const usuarios = JSON.parse(data); //converter o conteúdo para objeto JS
+        let usuarios = JSON.parse(data); //converter o conteúdo para objeto JS
 
+        let {nomesUsuarios} = req.query;
+
+        if(nomesUsuarios){
+            usuarios = usuarios.filter(
+                usuario =>
+                    usuario.nome.toLowerCase()
+                .includes(nomesUsuarios.toLowerCase()));
+        }
 
         res.status(200).json(usuarios); //mostrar o status de sucesso
 
