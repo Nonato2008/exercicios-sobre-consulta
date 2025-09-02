@@ -1,4 +1,4 @@
-//Exercicio 1
+//Exercicio 3
 
 const express = require('express');
 const app = express ();
@@ -6,14 +6,24 @@ const PORT = 8081;
 const fs = require("fs");
 
 
-app.get("/usuarios", (req,res)=>{
+app.get("/eventos", (req,res)=>{
     try {
-        const data = fs.readFileSync("./usuarios.json", "utf-8")
+        const data = fs.readFileSync("./eventos.json", "utf-8")
         
-        let usuarios = JSON.parse(data); //converter o conteúdo para objeto JS
+        let eventos = JSON.parse(data); //converter o conteúdo para objeto JS
+
+        const {dataEvento} = req.query;
+
+        if(dataEvento){
+            eventos = eventos.filter(
+                eventos =>
+                    eventos.data.toLowerCase()
+                    .includes(dataEvento.toLowerCase())
+            )
+        }
 
 
-        res.status(200).json(usuarios); //mostrar o status de sucesso
+        res.status(200).json(eventos); //mostrar o status de sucesso
 
     } catch (error) {
         console.error("Erro ao ler o arquivo JSON", error);
